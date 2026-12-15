@@ -2,165 +2,236 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#062a4a">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>守护母亲河 · 河湖保护倡议书</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#eaf6ff;background:#062a4a;overflow:hidden}
-
-#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:99;
-background:linear-gradient(90deg,#22d3ee,#34d399);box-shadow:0 0 12px rgba(52,211,153,.6);transition:width .18s ease}
-
-#dots{position:fixed;right:13px;top:50%;transform:translateY(-50%);z-index:98;display:flex;flex-direction:column;gap:11px}
-.dot{width:8px;height:8px;border-radius:50%;background:rgba(234,246,255,.32);cursor:pointer;transition:.25s}
-.dot.on{background:#67e8f9;transform:scale(1.55);box-shadow:0 0 10px rgba(103,232,249,.8)}
-
-#deck{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
-#deck::-webkit-scrollbar{display:none}
-
-.slide{position:relative;min-height:100vh;min-height:100dvh;scroll-snap-align:start;
-display:flex;flex-direction:column;justify-content:center;align-items:center;
-padding:44px 22px 54px;overflow:hidden}
-.s1{background:linear-gradient(165deg,#041f38,#0a4a68 58%,#11786f)}
-.s2{background:linear-gradient(165deg,#062b49,#0d5875)}
-.s3{background:linear-gradient(165deg,#0a2438,#154460)}
-.s4{background:linear-gradient(165deg,#04293f,#0c5c62)}
-.s5{background:linear-gradient(165deg,#07283f,#0f4f6b)}
-.s6{background:linear-gradient(165deg,#032238,#0a5460)}
-
-.wave{position:absolute;left:0;bottom:-1px;width:100%;height:96px;pointer-events:none}
-.wave.a{animation:bob 7s ease-in-out infinite}
-.wave.b{animation:bob 9s ease-in-out infinite reverse}
-@keyframes bob{50%{transform:translateY(7px)}}
-
-.inner{width:100%;max-width:640px;position:relative;z-index:2}
-.center{text-align:center}
-
-.tag{display:inline-block;font-size:12px;letter-spacing:2px;padding:6px 16px;border-radius:999px;
-border:1px solid rgba(148,233,255,.45);color:#a5f3fc;background:rgba(34,211,238,.1);margin-bottom:24px}
-h1{font-size:clamp(36px,11vw,58px);letter-spacing:6px;font-weight:800;
-background:linear-gradient(180deg,#ffffff,#8be9fd);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{font-size:clamp(15px,4.4vw,19px);letter-spacing:5px;color:#bae6fd;margin-top:14px}
-.line{width:56px;height:2px;background:linear-gradient(90deg,transparent,#67e8f9,transparent);margin:26px auto}
-.lead{font-size:15px;line-height:2;color:#d7efff;opacity:.92}
-.sign{margin-top:32px;font-size:14px;color:#9fe8dd;letter-spacing:1px}
-.hint{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:12px;
-color:rgba(215,239,255,.62);animation:float 2s ease-in-out infinite;z-index:3}
-@keyframes float{50%{transform:translateY(-6px)}}
-
-.h2{font-size:clamp(21px,6vw,27px);font-weight:700;letter-spacing:1px;line-height:1.4}
-.h2 em{font-style:normal;color:#67e8f9}
-.deco{width:44px;height:3px;border-radius:2px;background:linear-gradient(90deg,#22d3ee,#34d399);margin:14px 0 24px}
-
-.card{background:rgba(255,255,255,.075);border:1px solid rgba(164,225,255,.16);border-radius:16px;
-padding:13px 15px;margin-bottom:10px;backdrop-filter:blur(6px)}
-.card h3{font-size:14.5px;font-weight:600;color:#e8fbff;margin-bottom:5px}
-.card p{font-size:12.5px;line-height:1.72;color:#bfdcf0}
-
-.stat{display:flex;gap:10px;margin-top:14px}
-.stat div{flex:1;background:rgba(34,211,238,.09);border:1px solid rgba(103,232,249,.22);
-border-radius:14px;padding:12px 10px;text-align:center}
-.stat b{display:block;font-size:19px;color:#67e8f9;margin-bottom:4px}
-.stat span{font-size:11px;color:#a9cde2;line-height:1.5}
-
-.item{display:flex;gap:11px;padding:10px 0;border-bottom:1px dashed rgba(140,210,240,.16)}
-.item:last-child{border-bottom:0}
-.num{flex:0 0 23px;height:23px;border-radius:8px;background:linear-gradient(135deg,#0891b2,#059669);
-display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
-.item h3{font-size:14px;margin-bottom:3px;color:#eafaff}
-.item p{font-size:12px;line-height:1.65;color:#b6d6ea}
-
-.act{display:flex;align-items:center;gap:9px;font-size:13px;color:#d5eefb;padding:7px 0}
-.act i{font-style:normal;color:#34d399;font-weight:700}
-
-#pledge{display:block;width:100%;margin:22px 0 0;padding:14px;border:0;border-radius:999px;
-font-size:15px;font-weight:600;letter-spacing:1px;color:#04202e;cursor:pointer;
-background:linear-gradient(135deg,#67e8f9,#34d399);box-shadow:0 8px 26px rgba(52,211,153,.32);
-transition:.25s;font-family:inherit}
-#pledge:active{transform:scale(.97)}
-#pledge.done{background:rgba(255,255,255,.14);color:#9fe8dd;box-shadow:none;border:1px solid rgba(159,232,221,.4)}
-
-.end{margin-top:26px;text-align:center;font-size:13px;color:#9fe8dd;letter-spacing:1px;line-height:2}
-.end b{display:block;font-size:15px;color:#eafaff;letter-spacing:2px;margin-bottom:4px}
+  :root{
+    --deep:#0a3d62;
+    --blue:#1b6ca8;
+    --cyan:#2ca8c9;
+    --light:#e8f6fc;
+    --green:#3aa76d;
+    --gold:#f4c76b;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+    background:var(--deep);
+    color:#123;
+    overflow:hidden;
+  }
+  /* ===== 容器：纵向翻页 ===== */
+  #wrap{
+    height:100vh;
+    overflow-y:scroll;
+    scroll-snap-type:y mandatory;
+    scroll-behavior:smooth;
+  }
+  #wrap::-webkit-scrollbar{display:none;}
+  .page{
+    height:100vh;
+    scroll-snap-align:start;
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:44px 24px 70px;
+    overflow:hidden;
+  }
+  /* ===== 通用元素 ===== */
+  .tag{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--blue);
+    background:rgba(255,255,255,.75);
+    padding:5px 14px;
+    border-radius:20px;
+    margin-bottom:14px;
+  }
+  h2.title{
+    font-size:26px;
+    color:var(--deep);
+    line-height:1.3;
+    margin-bottom:8px;
+  }
+  .sub{font-size:14px;color:#5a7285;margin-bottom:22px;}
+  .card{
+    background:rgba(255,255,255,.9);
+    border-radius:16px;
+    padding:16px 18px;
+    margin-bottom:12px;
+    box-shadow:0 6px 18px rgba(10,61,98,.12);
+  }
+  .card h3{font-size:17px;color:var(--deep);margin-bottom:6px;}
+  .card p{font-size:14px;line-height:1.75;color:#3d5464;}
+  .ico{font-size:24px;margin-right:8px;}
+  /* ===== 进度条 & 导航 ===== */
+  #bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));z-index:20;transition:width .3s;}
+  #dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:20;}
+  #dots i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);margin:9px 0;transition:.3s;}
+  #dots i.on{background:var(--gold);transform:scale(1.6);}
+  #pageno{position:fixed;left:18px;bottom:20px;z-index:20;font-size:12px;color:#fff;opacity:.85;}
+  /* ===== 封面 ===== */
+  .cover{
+    background:linear-gradient(180deg,#0a3d62,#1b6ca8 55%,#2ca8c9);
+    color:#fff;text-align:center;align-items:center;
+  }
+  .cover .badge{background:rgba(255,255,255,.2);color:#fff;}
+  .cover h1{font-size:40px;letter-spacing:4px;margin:10px 0 6px;}
+  .cover .en{font-size:13px;letter-spacing:6px;opacity:.8;text-transform:uppercase;}
+  .cover .line{width:60px;height:3px;background:var(--gold);margin:20px auto;}
+  .cover p.lead{font-size:15px;line-height:2;opacity:.95;}
+  .cover .who{margin-top:26px;font-size:14px;opacity:.9;}
+  .wave{position:absolute;left:0;right:0;bottom:-2px;opacity:.55;}
+  .float{animation:fl 4s ease-in-out infinite;}
+  @keyframes fl{50%{transform:translateY(-12px);}}
+  .tip{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:13px;color:#fff;opacity:.9;}
+  /* ===== 数据页 ===== */
+  .nums{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px;}
+  .numbox{flex:1 1 40%;background:rgba(255,255,255,.92);border-radius:16px;padding:16px 10px;text-align:center;box-shadow:0 6px 18px rgba(10,61,98,.14);}
+  .numbox b{display:block;font-size:28px;color:var(--blue);}
+  .numbox span{font-size:12px;color:#5a7285;}
+  /* ===== 编号列表（倡议 / 威胁） ===== */
+  .item{display:flex;background:rgba(255,255,255,.92);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(10,61,98,.1);}
+  .item .n{
+    flex:0 0 30px;height:30px;border-radius:50%;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;margin-right:12px;
+  }
+  .item .txt h4{font-size:16px;color:var(--deep);margin-bottom:4px;}
+  .item .txt p{font-size:13px;line-height:1.7;color:#4a6170;}
+  .warn .n{background:linear-gradient(135deg,#d9534f,#f0932b);}
+  /* ===== 结尾 ===== */
+  .end{
+    background:linear-gradient(180deg,#1b6ca8,#0a3d62);
+    color:#fff;text-align:center;
+  }
+  .end h2{font-size:28px;line-height:1.6;margin-bottom:18px;}
+  .end .quote{font-size:15px;line-height:2;opacity:.92;margin-bottom:24px;}
+  .end .sign{font-size:15px;line-height:2;}
+  .btn{
+    display:inline-block;margin-top:24px;padding:12px 34px;
+    background:var(--gold);color:#5b3d00;font-size:16px;font-weight:bold;
+    border-radius:30px;box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer;
+  }
+  .pagbg{background:linear-gradient(180deg,#e8f6fc,#cfeaf6);}
 </style>
 </head>
 <body>
-
 <div id="bar"></div>
 <div id="dots"></div>
+<div id="pageno">1 / 7</div>
 
-<div id="deck">
+<div id="wrap">
 
   <!-- 1 封面 -->
-  <section class="slide s1">
-    <div class="inner center">
-      <span class="tag">河湖保护 · 青春行动</span>
-      <h1>守护母亲河</h1>
-      <p class="sub">河湖保护倡议书</p>
-      <div class="line"></div>
-      <p class="lead">让每一条河流都清澈流淌<br>让每一片湖泊都生机盎然</p>
-      <p class="sign">26级人工智能2班　孔望舒</p>
-    </div>
-    <svg class="wave b" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,70 C260,30 520,95 780,60 C1040,25 1260,80 1440,50 L1440,100 L0,100 Z" fill="rgba(125,211,252,.07)"/></svg>
-    <svg class="wave a" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,55 C220,95 440,15 660,50 C880,85 1120,25 1340,55 C1390,62 1420,60 1440,58 L1440,100 L0,100 Z" fill="rgba(94,234,212,.10)"/></svg>
-    <div class="hint">向下滑动开启 ↓</div>
+  <section class="page cover">
+    <span class="tag badge">🌿 生态保护 · 青春行动</span>
+    <h1 class="float">守护母亲河</h1>
+    <div class="en">Guardian of the Mother River</div>
+    <div class="line"></div>
+    <p class="lead">河湖保护 H5 倡议书<br>一江碧水穿城过，两岸青山入画来。<br>让清水长流，让绿意常存。</p>
+    <div class="who">倡议人：26级人工智能2班　孔望舒</div>
+    <svg class="wave" viewBox="0 0 400 60" preserveAspectRatio="none" width="100%" height="60">
+      <path fill="#ffffff" fill-opacity=".5" d="M0,30 C60,60 140,0 200,20 C270,42 330,10 400,26 L400,60 L0,60 Z"/>
+    </svg>
+    <div class="tip">向上滑动翻阅 ▾</div>
   </section>
 
-  <!-- 2 为何守护 -->
-  <section class="slide s2">
-    <div class="inner">
-      <h2 class="h2">河湖，是大地上的<em>蓝色血脉</em></h2>
-      <div class="deco"></div>
-      <div class="card">
-        <h3>🌏 文明的摇篮</h3>
-        <p>长江、黄河哺育了中华文明，是我们共同的母亲河。一条健康的河流，是一座城市最珍贵的生态底色。</p>
-      </div>
-      <div class="card">
-        <h3>💧 生命的支撑</h3>
-        <p>河湖承担着供水、防洪、灌溉、航运、调节气候和维系生物多样性的重要功能，与我们每个人的生活息息相关。</p>
-      </div>
-      <div class="stat">
-        <div><b>≈1/4</b><span>我国人均水资源量<br>仅为世界平均水平</span></div>
-        <div><b>1/5</b><span>长江流域国土面积<br>养育约1/3人口</span></div>
-      </div>
+  <!-- 2 为什么守护 -->
+  <section class="page pagbg">
+    <span class="tag">WHY · 绿水青山</span>
+    <h2 class="title">母亲河，为何值得守护</h2>
+    <p class="sub">河流是大地的血脉，生态是生存的根基</p>
+    <div class="nums">
+      <div class="numbox"><b>7大</b><span>水系流域覆盖广袤国土</span></div>
+      <div class="numbox"><b>亿万</b><span>人口依水而居而兴</span></div>
+      <div class="numbox"><b>丰富</b><span>水生生物栖息家园</span></div>
     </div>
-    <svg class="wave a" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,60 C240,100 500,20 760,55 C1020,90 1240,30 1440,60 L1440,100 L0,100 Z" fill="rgba(94,234,212,.09)"/></svg>
+    <div class="card"><h3><span class="ico">💧</span>生命之源</h3><p>河湖提供生产生活用水，维系农田灌溉、城市运转与千家万户的日常，是不可替代的自然资源。</p></div>
+    <div class="card"><h3><span class="ico">🐟</span>生态之脉</h3><p>河湖孕育鱼类、鸟类与湿地植物，构成完整的水生生态系统，维持着生物多样性。</p></div>
+    <div class="card"><h3><span class="ico">🏞️</span>文化之根</h3><p>城市因水而生，河流承载历史记忆与乡土文化，是美丽中国与美好校园生活的共同底色。</p></div>
   </section>
 
-  <!-- 3 河湖之痛 -->
-  <section class="slide s3">
-    <div class="inner">
-      <h2 class="h2">母亲河，正在<em>承受伤痛</em></h2>
-      <div class="deco"></div>
-      <div class="card"><h3>💧 水体污染</h3><p>工业废水、生活污水直排入河，超出水体自净能力，河水发黑发臭，鱼虾绝迹。</p></div>
-      <div class="card"><h3>🗑️ 垃圾围河</h3><p>塑料袋、农药瓶、建筑渣土侵占岸线，塑料碎片被水生动物误食，沿食物链回到我们餐桌。</p></div>
-      <div class="card"><h3>🚰 过度取水</h3><p>超采地下水、无序引水，导致河道断流、湿地萎缩，一些河流"有水皆污、无水不干"。</p></div>
-      <div class="card"><h3>🐟 生物减少</h3><p>过度捕捞、栖息地破碎化，让许多珍稀水生生物濒临消失，"水中大熊猫"越来越难见到。</p></div>
-    </div>
-    <svg class="wave a" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,65 C280,25 540,90 800,55 C1060,20 1280,75 1440,55 L1440,100 L0,100 Z" fill="rgba(59,130,196,.14)"/></svg>
+  <!-- 3 河湖的伤痛 -->
+  <section class="page pagbg">
+    <span class="tag">CHALLENGE · 不容忽视</span>
+    <h2 class="title">河湖身边的“伤痛”</h2>
+    <p class="sub">这些行为，正在悄悄伤害我们的母亲河</p>
+    <div class="item warn"><div class="n">1</div><div class="txt"><h4>🗑️ 垃圾入河</h4><p>塑料袋、包装物、烟头随意丢弃，随雨水进入河道，污染水质、缠绕水生生物。</p></div></div>
+    <div class="item warn"><div class="n">2</div><div class="txt"><h4>🚿 污水乱排</h4><p>生活污水、洗涤废水未经处理直接排放，易造成水体富营养化，引发藻类泛滥。</p></div></div>
+    <div class="item warn"><div class="n">3</div><div class="txt"><h4>🌾 面源污染</h4><p>化肥农药、养殖废弃物随径流汇入河湖，是水质下降、水体缺氧的常见原因。</p></div></div>
+    <div class="item warn"><div class="n">4</div><div class="txt"><h4>🚧 侵占河道</h4><p>乱占岸线、破坏湿地，压缩行洪空间与动植物栖息地，削弱河湖自然调节能力。</p></div></div>
   </section>
 
   <!-- 4 六条倡议 -->
-  <section class="slide s4">
-    <div class="inner">
-      <h2 class="h2">我们的<em>六条倡议</em></h2>
-      <div class="deco"></div>
-      <div class="item"><div class="num">1</div><div><h3>做护河的践行者</h3><p>不向河湖倾倒垃圾、排放污水，垃圾分类从宿舍、教室做起。</p></div></div>
-      <div class="item"><div class="num">2</div><div><h3>做节水的示范者</h3><p>随手关紧水龙头，洗漱用水一水多用，让每一滴水都物尽其用。</p></div></div>
-      <div class="item"><div class="num">3</div><div><h3>做河岸的守护者</h3><p>不违规垂钓、不电鱼毒鱼、不采摘破坏岸线植被，爱护水生生物。</p></div></div>
-      <div class="item"><div class="num">4</div><div><h3>做生态的宣传者</h3><p>向家人朋友讲清护河道理，把这份倡议转发给身边的人。</p></div></div>
-      <div class="item"><div class="num">5</div><div><h3>做问题的监督者</h3><p>发现偷排污水、乱倒渣土、非法采砂，及时拨打12345或河长公示牌电话反映。</p></div></div>
-      <div class="item"><div class="num">6</div><div><h3>做文明的志愿者</h3><p>积极参加巡河护河、净滩捡拾、植树护绿等志愿服务，用行动影响他人。</p></div></div>
-    </div>
-    <svg class="wave a" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0,58 C250,95 510,18 770,52 C1030,86 1250,28 1440,58 L1440,100 L0,100 Z" fill="rgba(94,234,212,.09)"/></svg>
+  <section class="page pagbg">
+    <span class="tag">PLEDGE · 青年担当</span>
+    <h2 class="title">致全体师生的护河倡议</h2>
+    <p class="sub">从我做起，从点滴做起，共护一河清水</p>
+    <div class="item"><div class="n">1</div><div class="txt"><h4>不向河道丢弃废弃物</h4><p>垃圾入分类桶，不在河边、滩涂丢弃塑料、纸屑、果皮等杂物。</p></div></div>
+    <div class="item"><div class="n">2</div><div class="txt"><h4>节约用水，珍惜每滴水</h4><p>随手关紧水龙头，循环用水，减少洗涤污水排放。</p></div></div>
+    <div class="item"><div class="n">3</div><div class="txt"><h4>守护岸线与水生生物</h4><p>不踩踏湿地、不毁坏绿植，不捕捞鱼蛙鸟，不随意放生外来物种。</p></div></div>
+    <div class="item"><div class="n">4</div><div class="txt"><h4>积极参与志愿巡河</h4><p>加入护河志愿服务，清理河岸垃圾，观察记录水体变化。</p></div></div>
+    <div class="item"><div class="n">5</div><div class="txt"><h4>劝阻不文明涉水行为</h4><p>见乱排乱倒及时善意劝阻，带动身边同学爱护水环境。</p></div></div>
+    <div class="item"><div class="n">6</div><div class="txt"><h4>主动监督，依法反映</h4><p>发现非法排污、侵占河道，可通过 12345 热线等正规渠道反映。</p></div></div>
   </section>
 
-  <!-- 5 科普课堂 -->
-  <section class="slide s5">
-    <div class="inner">
-      <h2 class="h2">护河<em>科普小课堂</em></h2>
-      <div class="deco"></div>
-      <div class="card"><h3>📋 河长制</h3><p>2016年起我国全面推行河长制，每条河湖都有专人负责。河长公示牌上写着姓名和电话，发现问题可以直接反映。</p></div>
-      <div class="card"><h3>🚿 节水优先
+  <!-- 5 科普小课堂 -->
+  <section class="page pagbg">
+    <span class="tag">KNOWLEDGE · 科普小课堂</span>
+    <h2 class="title">护河小知识</h2>
+    <p class="sub">懂一点，护河更有力量</p>
+    <div class="card"><h3><span class="ico">📋</span>河长制 · 湖长制</h3><p>我国全面推行河湖长制，由专人担任河长、湖长，负责相应河湖的保护与治理。</p></div>
+    <div class="card"><h3><span class="ico">🧪</span>水质怎么看</h3><p>清澈无异味、水面少泡沫浮萍，水质通常较好；发黑发臭、漂浮油污则需警惕污染。</p></div>
+    <div class="card"><h3><span class="ico">🐢</span>勿随意放生</h3><p>外来物种可能泛滥成灾、挤压本土生物生存空间，放生前须咨询专业部门。</p></div>
+    <div class="card"><h3><span class="ico">♻️</span>减排就是护河</h3><p>少用一次性用品、减少洗涤剂、做好垃圾分类，从源头减少入河污染物。</p></div>
+  </section>
+
+  <!-- 6 青春同行 -->
+  <section class="page end">
+    <span class="tag badge">TOGETHER · 青春同行</span>
+    <h2>河流不息，守护不止。<br>以青春之名，<br>共护母亲河万古清流！</h2>
+    <div class="quote">面向：全体老师与同学</div>
+    <div class="sign">
+      倡议人：26级人工智能2班　孔望舒<br>
+      日期：2026年12月15日
+    </div>
+    <div class="btn" onclick="alert('感谢你的承诺！让我们一起守护母亲河 💚')">💚 我已承诺 · 转发倡议</div>
+  </section>
+
+</div>
+
+<script>
+  var wrap=document.getElementById('wrap');
+  var pages=document.querySelectorAll('.page');
+  var dots=document.getElementById('dots');
+  var bar=document.getElementById('bar');
+  var pageno=document.getElementById('pageno');
+  // 生成圆点
+  pages.forEach(function(_,i){
+    var d=document.createElement('i');
+    if(i===0)d.className='on';
+    d.onclick=function(){pages[i].scrollIntoView();};
+    dots.appendChild(d);
+  });
+  var dis=dots.querySelectorAll('i');
+  wrap.addEventListener('scroll',function(){
+    var h=wrap.clientHeight;
+    var idx=Math.round(wrap.scrollTop/h);
+    idx=Math.max(0,Math.min(pages.length-1,idx));
+    for(var i=0;i<dis.length;i++)dis[i].className=(i===idx)?'on':'';
+    bar.style.width=((idx+1)/pages.length*100)+'%';
+    pageno.textContent=(idx+1)+' / '+pages.length;
+  });
+  // 键盘翻页
+  document.addEventListener('keydown',function(e){
+    var h=wrap.clientHeight,cur=Math.round(wrap.scrollTop/h);
+    if(e.key==='ArrowDown'||e.key==='PageDown'){if(cur<pages.length-1)pages[cur+1].scrollIntoView();}
+    if(e.key==='ArrowUp'||e.key==='PageUp'){if(cur>0)pages[cur-1].scrollIntoView();}
+  });
+</script>
+</body>
+</html>
